@@ -11,7 +11,7 @@ import (
 	"time"
 
 	"fyne.io/fyne/v2"
-	"fyne.io/fyne/v2/app"
+	"fyne.io/fyne/v2/test"
 	"github.com/Xuanwo/go-locale"
 	language "github.com/moemoe89/go-localization"
 )
@@ -60,7 +60,9 @@ func testSetUp() {
 
 	server, client = net.Pipe()
 
-	testApp = app.NewWithID(APPTITLE)
+	// fyne's test driver executes fyne.Do immediately, so the
+	// threading-model dispatch in the reader loop can be verified headless
+	testApp = test.NewApp()
 	setColors(testApp)
 	testWindow = testApp.NewWindow(WINTITLE)
 
