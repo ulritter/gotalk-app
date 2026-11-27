@@ -10,7 +10,7 @@ import (
 
 //TODO extend tests
 func TestClientSession(t *testing.T) {
-	testContent := testUi.newUi()
+	testContent = testUi.newUi()
 	quit := make(chan bool)
 
 	go func() {
@@ -60,8 +60,6 @@ func TestClientSession(t *testing.T) {
 	} else {
 		newline = "\n"
 	}
-
-	testWindow.SetContent(testContent)
 
 	testSnd.Body = nil
 	testSnd.Body = append(testSnd.Body, "Testmessage")

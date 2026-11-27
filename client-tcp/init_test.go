@@ -73,11 +73,6 @@ func testSetUp() {
 	testSession = &models.Session{Conn: server}
 
 	timeoutDuration = 1 * time.Second
-
-	testApp = app.NewWithID(APPTITLE)
-	setColors(testApp)
-	testWindow = testApp.NewWindow(WINTITLE)
-	testUi = &Ui{win: testWindow, app: testApp}
 }
 
 func TestMain(m *testing.M) {
